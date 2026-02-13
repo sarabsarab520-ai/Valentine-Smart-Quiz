@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Smart Quiz 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(120deg,#ffe6f0,#ffd9ec,#ffccf2);
+  background-size: 300% 300%;
+  animation: gradientBG 15s ease infinite;
+  text-align:center;
+  overflow-x:hidden;
+}
+@keyframes gradientBG {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+h1{margin-top:50px;color:#ff4d88;font-size:3em;text-shadow:1px 1px 2px #fff;}
+#quiz,#result{margin-top:40px;}
+button{
+  padding:12px 25px;
+  font-size:18px;
+  margin:15px;
+  cursor:pointer;
+  border-radius:12px;
+  border:none;
+  transition: all 0.3s;
+  box-shadow:2px 2px 5px rgba(0,0,0,0.2);
+}
+button:hover{transform:scale(1.1) rotate(-2deg);}
+.sticker{width:60px;margin:5px;animation:float 3s infinite ease-in-out alternate;}
+@keyframes float{
+  0%{transform:translateY(0px) rotate(0deg);}
+  50%{transform:translateY(-20px) rotate(15deg);}
+  100%{transform:translateY(0px) rotate(-15deg);}
+}
+.heart{
+  position:fixed;
+  font-size:30px;
+  animation:heartFall linear infinite;
+}
+@keyframes heartFall{
+  0%{top:-50px;opacity:1;}
+  100%{top:100vh;opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<h1>💖 اختبار الحب الذكي 💖</h1>
+
+<div id="quiz"></div>
+
+<div id="result" style="display:none;">
+  <h2 id="resultText"></h2>
+  <div id="stickers"></div>
+</div>
+
+<audio id="clickSound" src="https://www.soundjay.com/button/sounds/button-16.mp3"></audio>
+
+<script>
+const clickSound=document.getElementById('clickSound');
+function playSound(){clickSound.currentTime=0;clickSound.play();}
+
+let score=0;
+let currentQ=0;
+
+// تعريف الأسئلة والخيارات مع النقاط لكل خيار
+const quizData=[
+  {
+    question:"هل تحب المفاجآت الرومانسية؟",
+    options:[
+      {text:"نعم جداً 💖", points:2},
+      {text:"أحياناً 😊", points:1},
+      {text:"لا 😢", points:0}
+    ]
+  },
+  {
+    question:"هل تحب الحلويات؟",
+    options:[
+      {text:"أعشقها 🍰", points:2},
+      {text:"أحبها أحياناً 🍫", points:1},
+      {text:"لا أحبها ❌", points:0}
+    ]
+  },
+  {
+    question:"هل تعشق القلوب؟",
+    options:[
+      {text:"بالطبع 💘", points:2},
+      {text:"أحياناً 💗", points:1},
+      {text:"لا ❌", points:0}
+    ]
+  },
+  {
+    question:"هل تحب الرسائل الرومانسية؟",
+    options:[
+      {text:"نعم كل الوقت 💌", points:2},
+      {text:"أحياناً ✉️", points:1},
+      {text:"لا 😶", points:0}
+    ]
+  },
+  {
+    question:"هل تريد أن تكون معي؟",
+    options:[
+      {text:"نعم 💖", points:2},
+      {text:"ربما 💗", points:1},
+      {text:"لا ❌", points:0}
+    ]
+  }
+];
+
+// عرض السؤال الحالي
+function showQuestion(){
+  const quizDiv=document.getElementById('quiz');
+  if(currentQ>=quizData.length){
+    showResult();
+    return;
+  }
+  let q=quizData[currentQ];
+  let html=`<h2>${q.question}</h2>`;
+  q.options.forEach((opt,i)=>{
+    html+=`<button onclick="chooseOption(${i})">${opt.text}</button>`;
+  });
+  quizDiv.innerHTML=html;
+}
+
+// عند اختيار خيار
+function chooseOption(index){
+  playSound();
+  score+=quizData[currentQ].options[index].points;
+  currentQ++;
+  showQuestion();
+}
+
+// عرض النتيجة الذكية
+function showResult(){
+  document.getElementById('quiz').style.display='none';
+  const resultDiv=document.getElementById('result');
+  const resultText=document.getElementById('resultText');
+  const stickersDiv=document.getElementById('stickers');
+
+  if(score>=8){
+    resultText.innerText="🎉 رائع! أنت مثالي/ة لي 💖!";
+  } else if(score>=5){
+    resultText.innerText="💗 جيد! هناك فرصة جميلة بيننا!";
+  } else {
+    resultText.innerText="😢 ربما نحن بحاجة للمزيد من الوقت!";
+  }
+
+  // ملصقات
+  for(let i=0;i<8;i++){
+    const img=document.createElement('img');
+    img.src="https://i.postimg.cc/8Pp0Qfkr/love-sticker.png";
+    img.className='sticker';
+    stickersDiv.appendChild(img);
+  }
+
+  // قلوب متساقطة
+  for(let i=0;i<25;i++){
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.fontSize=(20+Math.random()*40)+'px';
+    heart.style.animationDuration=(3+Math.random()*5)+'s';
+    heart.innerText='💖';
+    document.body.appendChild(heart);
+  }
+
+  resultDiv.style.display='block';
+}
+
+// ابدأ العرض
+showQuestion();
+</script>
+
+</body>
+</html>
